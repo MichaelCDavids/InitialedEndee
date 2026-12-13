@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-    <title>Initialed Entertainment </title>
-    
+    <title>Initialed Entertainment — Official Portfolio</title>
+
     <!-- FontAwesome Icons -->
     <link
       rel="stylesheet"
@@ -14,15 +14,21 @@
     <style>
       :root {
         --bg-black: #000000;
-        --bg-card: rgba(10, 10, 12, 0.9);
-        --bg-card-hover: rgba(18, 18, 22, 0.95);
+        --bg-card: rgba(10, 10, 14, 0.88);
+        --bg-card-hover: rgba(18, 18, 24, 0.95);
         --purple-primary: #a855f7;
         --purple-hover: #9333ea;
         --purple-light: #c084fc;
-        --purple-glow: rgba(168, 85, 247, 0.4);
+        --purple-glow: rgba(168, 85, 247, 0.45);
+        --blue-neon: #38bdf8;
+        --blue-glow: rgba(56, 189, 248, 0.45);
+        --crimson-neon: #f43f5e;
+        --gold-neon: #fbbf24;
+        --gold-glow: rgba(251, 191, 36, 0.45);
+        --matrix-green: #22c55e;
         --text-main: #f4f4f5;
         --text-muted: #a1a1aa;
-        --border-color: #1f1f23;
+        --border-color: #1f1f26;
         --font-terminal: 'Courier New', Courier, monospace;
       }
 
@@ -36,28 +42,84 @@
       body {
         font-family: var(--font-terminal);
         background-color: var(--bg-black);
-        background-image: linear-gradient(
-            rgba(0, 0, 0, 0.85),
-            rgba(0, 0, 0, 0.92)
-          ),
-          url('assets/images/nathmie.jpg');
-        background-size: cover;
-        background-position: center;
-        background-attachment: fixed;
-        background-repeat: no-repeat;
         color: var(--text-main);
         line-height: 1.6;
         overflow-x: hidden;
+        position: relative;
+        min-height: 100vh;
       }
 
-      /* Terminal Overlay */
-      #intro-overlay {
+      /* Ambient Background Layer */
+      .bg-ambient {
         position: fixed;
-        top: 0;
-        left: 0;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background:
+          radial-gradient(circle at 50% 15%, rgba(168, 85, 247, 0.16), transparent 60%),
+          linear-gradient(rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.92)),
+          url('assets/images/nathmie.jpg') center/cover no-repeat;
+        transition: background 0.6s ease;
+      }
+
+      body.theme-artist .bg-ambient {
+        background:
+          radial-gradient(circle at 50% 15%, rgba(168, 85, 247, 0.25), transparent 60%),
+          linear-gradient(rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.92)),
+          url('assets/images/nathmie.jpg') center/cover no-repeat;
+      }
+
+      body.theme-producer .bg-ambient {
+        background:
+          radial-gradient(circle at 30% 20%, rgba(56, 189, 248, 0.22), transparent 55%),
+          radial-gradient(circle at 75% 30%, rgba(244, 63, 94, 0.18), transparent 55%),
+          linear-gradient(rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.92)),
+          url('assets/images/nathmie.jpg') center/cover no-repeat;
+      }
+
+      body.theme-director .bg-ambient {
+        background:
+          radial-gradient(circle at 50% 15%, rgba(251, 191, 36, 0.22), transparent 60%),
+          linear-gradient(rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.92)),
+          url('assets/images/nathmie.jpg') center/cover no-repeat;
+      }
+
+      /* Continuous Ambient Matrix Rain Canvas */
+      #matrix-ambient {
+        position: fixed;
+        inset: 0;
         width: 100vw;
         height: 100vh;
-        background-color: #000000;
+        z-index: 1;
+        pointer-events: none;
+        opacity: 0.26;
+        transition: opacity 0.4s ease;
+      }
+
+      /* Burst Matrix Transition Canvas */
+      #matrix-transition {
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: 9999;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        background: rgba(0, 0, 0, 0.78);
+      }
+
+      #matrix-transition.active {
+        opacity: 1;
+      }
+
+      /* Terminal Intro Overlay */
+      #intro-overlay {
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+        background-color: rgba(0, 0, 0, 0.94);
         z-index: 10000;
         display: flex;
         flex-direction: column;
@@ -77,10 +139,10 @@
       .terminal-box {
         width: 100%;
         max-width: 650px;
-        padding: 30px 20px;
+        padding: 32px 24px;
         border: 1px solid var(--purple-primary);
-        box-shadow: 0 0 25px var(--purple-glow);
-        background: rgba(10, 10, 12, 0.98);
+        box-shadow: 0 0 28px var(--purple-glow);
+        background: rgba(10, 10, 14, 0.96);
         border-radius: 6px;
         display: flex;
         flex-direction: column;
@@ -92,11 +154,11 @@
         font-family: var(--font-terminal);
         font-size: clamp(1.1rem, 4.5vw, 1.35rem);
         color: var(--purple-light);
-        margin-bottom: 30px;
+        margin-bottom: 28px;
         white-space: pre-wrap;
         word-break: break-word;
         text-shadow: 0 0 10px var(--purple-glow);
-        min-height: 50px;
+        min-height: 44px;
       }
 
       .cursor {
@@ -127,17 +189,23 @@
         letter-spacing: 0.1em;
         text-transform: uppercase;
         box-shadow: 0 0 20px var(--purple-glow);
-        transition: all 0.3s ease;
+        transition: all 0.25s ease;
         display: none;
         width: 100%;
         max-width: 280px;
         min-height: 48px;
       }
 
-      .btn-enter:active,
-      .btn-enter:hover {
+      .btn-enter:hover,
+      .btn-enter:active {
         background: var(--purple-primary);
         color: #000000;
+      }
+
+      /* Foreground Content Layer */
+      header, main, footer {
+        position: relative;
+        z-index: 2;
       }
 
       /* Navbar */
@@ -180,7 +248,7 @@
 
       .nav-links {
         display: flex;
-        gap: 16px;
+        gap: 14px;
         list-style: none;
         align-items: center;
       }
@@ -209,7 +277,7 @@
         display: none;
         min-height: 85vh;
         padding: 40px 5%;
-        animation: fadeIn 0.3s ease forwards;
+        animation: fadeIn 0.35s ease forwards;
       }
 
       .view-section.active {
@@ -228,7 +296,7 @@
         justify-content: center;
         align-items: center;
         text-align: center;
-        padding: 30px 4%;
+        padding: 20px 2%;
       }
 
       .hero-hub .present-label {
@@ -241,7 +309,7 @@
 
       .hero-hub h1 {
         font-size: clamp(2.2rem, 8vw, 3.5rem);
-        margin-bottom: 24px;
+        margin-bottom: 12px;
         line-height: 1.15;
       }
 
@@ -250,36 +318,96 @@
         text-shadow: 0 0 15px var(--purple-glow);
       }
 
+      .hero-sub {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        max-width: 650px;
+        margin-bottom: 28px;
+      }
+
+      /* Department Profile Cards on Home */
       .route-grid {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-        gap: 16px;
+        gap: 18px;
         width: 100%;
-        max-width: 900px;
+        max-width: 1050px;
         margin-top: 10px;
       }
 
       .route-card {
         background: var(--bg-card);
-        backdrop-filter: blur(8px);
+        backdrop-filter: blur(10px);
         border: 1px solid var(--border-color);
-        padding: 24px 18px;
-        border-radius: 8px;
+        padding: 26px 20px;
+        border-radius: 10px;
         cursor: pointer;
-        text-align: left;
-        transition: all 0.2s ease;
+        text-align: center;
+        transition: all 0.25s ease;
+        position: relative;
+        overflow: hidden;
       }
 
-      .route-card:active,
-      .route-card:hover {
-        border-color: var(--purple-primary);
-        box-shadow: 0 0 20px var(--purple-glow);
-      }
-
-      .route-card i {
+      .dept-avatar {
+        width: 74px;
+        height: 74px;
+        border-radius: 50%;
+        margin: 0 auto 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         font-size: 1.8rem;
-        color: var(--purple-primary);
-        margin-bottom: 12px;
+        border: 2px solid var(--purple-primary);
+        background: rgba(168, 85, 247, 0.12);
+        box-shadow: 0 0 18px var(--purple-glow);
+        transition: transform 0.25s ease;
+      }
+
+      .route-card:hover .dept-avatar {
+        transform: scale(1.06);
+      }
+
+      .card-artist { border-color: rgba(168, 85, 247, 0.45); }
+      .card-artist:hover {
+        border-color: var(--purple-primary);
+        box-shadow: 0 0 24px var(--purple-glow);
+      }
+      .card-artist .dept-avatar { color: var(--purple-light); }
+
+      .card-producer { border-color: rgba(56, 189, 248, 0.45); }
+      .card-producer:hover {
+        border-color: var(--blue-neon);
+        box-shadow: 0 0 24px var(--blue-glow);
+      }
+      .card-producer .dept-avatar {
+        border-color: var(--blue-neon);
+        color: var(--blue-neon);
+        background: rgba(56, 189, 248, 0.12);
+        box-shadow: 0 0 18px var(--blue-glow);
+      }
+
+      .card-director { border-color: rgba(251, 191, 36, 0.45); }
+      .card-director:hover {
+        border-color: var(--gold-neon);
+        box-shadow: 0 0 24px var(--gold-glow);
+      }
+      .card-director .dept-avatar {
+        border-color: var(--gold-neon);
+        color: var(--gold-neon);
+        background: rgba(251, 191, 36, 0.12);
+        box-shadow: 0 0 18px var(--gold-glow);
+      }
+
+      .dept-role-tag {
+        display: inline-block;
+        font-size: 0.72rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        padding: 3px 10px;
+        border-radius: 20px;
+        margin-bottom: 8px;
+        border: 1px solid var(--border-color);
+        color: var(--text-muted);
       }
 
       .route-card h3 {
@@ -288,8 +416,17 @@
       }
 
       .route-card p {
-        font-size: 0.85rem;
+        font-size: 0.82rem;
         color: var(--text-muted);
+      }
+
+      /* Quick Hub Action Bar */
+      .hub-quick-bar {
+        display: flex;
+        gap: 14px;
+        margin-top: 24px;
+        width: 100%;
+        max-width: 1050px;
       }
 
       /* Components */
@@ -310,6 +447,12 @@
         gap: 16px;
       }
 
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 16px;
+      }
+
       .card {
         background: var(--bg-card);
         backdrop-filter: blur(8px);
@@ -319,77 +462,200 @@
         margin-bottom: 16px;
       }
 
-      .price-table {
-        width: 100%;
-        border-collapse: collapse;
-        margin-top: 10px;
-        margin-bottom: 15px;
-        font-size: 0.9rem;
-      }
-
-      .price-table th, .price-table td {
-        padding: 10px 12px;
-        text-align: left;
-        border-bottom: 1px solid var(--border-color);
-      }
-
-      .price-table th {
-        color: var(--purple-light);
-        font-family: var(--font-terminal);
-      }
-
-      .price-table td span.price {
-        color: var(--purple-light);
-        font-weight: bold;
-      }
-
-      /* Service Tabs Styling */
-      .service-tabs {
-        display: flex;
-        gap: 10px;
+      /* The Team Department Selectors */
+      .team-selector-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
         margin-bottom: 24px;
-        overflow-x: auto;
-        padding-bottom: 4px;
       }
 
-      .service-tab-btn {
-        flex: 1;
+      .team-dept-btn {
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 20px 14px;
+        cursor: pointer;
+        text-align: center;
+        color: var(--text-main);
+        font-family: var(--font-terminal);
+        transition: all 0.25s ease;
+      }
+
+      .team-dept-btn .dept-icon-under {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 54px;
+        height: 54px;
+        border-radius: 50%;
+        margin: 10px auto 8px;
+        font-size: 1.4rem;
+        border: 1px solid var(--purple-primary);
+        color: var(--purple-light);
+        background: rgba(168, 85, 247, 0.1);
+      }
+
+      .team-dept-btn.active.dept-artist {
+        border-color: var(--purple-primary);
+        box-shadow: 0 0 20px var(--purple-glow);
+      }
+      .team-dept-btn.active.dept-producer {
+        border-color: var(--blue-neon);
+        box-shadow: 0 0 20px var(--blue-glow);
+      }
+      .team-dept-btn.dept-producer .dept-icon-under {
+        border-color: var(--blue-neon);
+        color: var(--blue-neon);
+        background: rgba(56, 189, 248, 0.1);
+      }
+      .team-dept-btn.active.dept-director {
+        border-color: var(--gold-neon);
+        box-shadow: 0 0 20px var(--gold-glow);
+      }
+      .team-dept-btn.dept-director .dept-icon-under {
+        border-color: var(--gold-neon);
+        color: var(--gold-neon);
+        background: rgba(251, 191, 36, 0.1);
+      }
+
+      .team-pane {
+        display: none;
+        animation: fadeIn 0.4s ease forwards;
+      }
+      .team-pane.active {
+        display: block;
+      }
+
+      /* Visualizer Bars Animation for Producer */
+      .eq-bars {
+        display: inline-flex;
+        align-items: flex-end;
+        gap: 3px;
+        height: 18px;
+        margin-left: 8px;
+      }
+      .eq-bars span {
+        width: 3px;
+        background: var(--blue-neon);
+        animation: eqBounce 0.9s infinite ease-in-out alternate;
+      }
+      .eq-bars span:nth-child(2) { animation-delay: 0.2s; background: var(--purple-primary); }
+      .eq-bars span:nth-child(3) { animation-delay: 0.4s; background: var(--crimson-neon); }
+      .eq-bars span:nth-child(4) { animation-delay: 0.1s; background: var(--blue-neon); }
+
+      @keyframes eqBounce {
+        0% { height: 4px; }
+        100% { height: 18px; }
+      }
+
+      .pillar-badge {
+        display: inline-block;
+        font-size: 0.72rem;
+        padding: 3px 8px;
+        border-radius: 4px;
+        background: rgba(168, 85, 247, 0.15);
+        color: var(--purple-light);
+        border: 1px solid rgba(168, 85, 247, 0.4);
+        margin-bottom: 10px;
+        text-transform: uppercase;
+      }
+
+      /* Showcase Tabs & Grids */
+      .showcase-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 24px;
+      }
+
+      .tab-btn {
+        flex: 1 1 auto;
         background: var(--bg-card);
         color: var(--text-muted);
         border: 1px solid var(--border-color);
-        padding: 12px 16px;
+        padding: 12px 14px;
         border-radius: 4px;
         cursor: pointer;
         font-family: var(--font-terminal);
         font-size: 0.8rem;
         white-space: nowrap;
-        min-height: 48px;
+        min-height: 46px;
         transition: all 0.2s ease;
       }
 
-      .service-tab-btn.active {
+      .tab-btn.active {
         background: var(--purple-primary);
         color: #000000;
         font-weight: 700;
         border-color: var(--purple-primary);
       }
 
-      .service-pane { display: none; }
-      .service-pane.active { display: block; }
+      .showcase-pane { display: none; }
+      .showcase-pane.active { display: block; }
+
+      .showcase-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+
+      .showcase-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        transition: border-color 0.25s ease, transform 0.2s ease;
+      }
+
+      .showcase-card:hover {
+        border-color: var(--purple-primary);
+        transform: translateY(-2px);
+      }
+
+      .edition-badge {
+        display: inline-block;
+        font-size: 0.7rem;
+        padding: 3px 8px;
+        border-radius: 4px;
+        background: rgba(168, 85, 247, 0.18);
+        color: var(--purple-light);
+        border: 1px solid var(--purple-primary);
+        margin-bottom: 10px;
+        font-weight: bold;
+      }
+
+      .spec-list {
+        list-style: none;
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        margin: 10px 0 14px;
+      }
+
+      .spec-list li::before {
+        content: "> ";
+        color: var(--purple-primary);
+      }
 
       .btn-primary, .btn-secondary {
         display: inline-flex;
         align-items: center;
         justify-content: center;
         gap: 8px;
-        min-height: 48px;
-        padding: 12px 20px;
+        min-height: 46px;
+        padding: 11px 18px;
         border-radius: 4px;
         font-family: var(--font-terminal);
         font-size: 0.85rem;
         text-decoration: none;
         width: 100%;
         box-sizing: border-box;
+        cursor: pointer;
+        transition: all 0.2s ease;
       }
 
       .btn-primary {
@@ -399,17 +665,17 @@
         border: none;
       }
 
-      .btn-primary:active, .btn-primary:hover {
+      .btn-primary:hover, .btn-primary:active {
         background: var(--purple-light);
       }
 
       .btn-secondary {
-        background: rgba(0, 0, 0, 0.4);
+        background: rgba(0, 0, 0, 0.45);
         color: var(--text-main);
         border: 1px solid var(--border-color);
       }
 
-      .btn-secondary:active, .btn-secondary:hover {
+      .btn-secondary:hover, .btn-secondary:active {
         border-color: var(--purple-primary);
         color: var(--purple-light);
       }
@@ -421,7 +687,7 @@
         overflow: hidden;
         border-radius: 8px;
         border: 1px solid var(--border-color);
-        margin-top: 16px;
+        margin-top: 12px;
       }
 
       .video-wrapper iframe {
@@ -431,40 +697,6 @@
         width: 100%;
         height: 100%;
         border: 0;
-      }
-
-      /* Merch Tabs */
-      .merch-tabs {
-        display: flex;
-        gap: 10px;
-        margin-bottom: 24px;
-      }
-
-      .tab-btn {
-        flex: 1;
-        background: var(--bg-card);
-        color: var(--text-muted);
-        border: 1px solid var(--border-color);
-        padding: 12px 14px;
-        border-radius: 4px;
-        cursor: pointer;
-        font-family: var(--font-terminal);
-        font-size: 0.85rem;
-        min-height: 48px;
-      }
-
-      .tab-btn.active {
-        background: var(--purple-primary);
-        color: #000000;
-        font-weight: 700;
-        border-color: var(--purple-primary);
-      }
-
-      .merch-pane { display: none; }
-      .merch-pane.active {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-        gap: 16px;
       }
 
       footer {
@@ -478,7 +710,8 @@
       }
 
       @media (max-width: 850px) {
-        .route-grid { grid-template-columns: 1fr; }
+        .route-grid, .team-selector-grid { grid-template-columns: 1fr; }
+        .hub-quick-bar { flex-direction: column; }
       }
 
       @media (max-width: 768px) {
@@ -503,12 +736,17 @@
           background: var(--bg-card);
           border: 1px solid var(--border-color);
         }
-        .merch-tabs { flex-direction: column; }
-        .service-tabs { flex-direction: column; }
       }
     </style>
   </head>
   <body>
+
+    <!-- AMBIENT LAYER & CONTINUOUS MATRIX RAIN -->
+    <div class="bg-ambient"></div>
+    <canvas id="matrix-ambient"></canvas>
+
+    <!-- BURST MATRIX TRANSITION OVERLAY -->
+    <canvas id="matrix-transition"></canvas>
 
     <!-- TERMINAL INTRO OVERLAY -->
     <div id="intro-overlay">
@@ -521,348 +759,660 @@
     <!-- NAVBAR -->
     <header>
       <nav class="navbar">
-        <a class="logo" onclick="switchView('hub')">INITIALED <span>ENTERTAINMENT</span></a>
-        
+        <a class="logo" onclick="navigateWithMatrix('hub')">INITIALED <span>ENTERTAINMENT</span></a>
+
         <button class="mobile-toggle" id="mobileMenuBtn" aria-label="Toggle Navigation">
           <i class="fa-solid fa-bars"></i>
         </button>
 
         <ul class="nav-links" id="navLinks">
-          <li><button onclick="switchView('hub')">// HOME</button></li>
-          <li><button onclick="switchView('socials')">SOCIALS & MEDIA</button></li>
-          <li><button onclick="switchView('merch')">MERCH</button></li>
-          <li><button onclick="switchView('services')">SERVICES</button></li>
-          <li><button onclick="switchView('contact')">CONTACT</button></li>
+          <li><button class="nav-btn active" data-view="hub" onclick="navigateWithMatrix('hub')">// HOME</button></li>
+          <li><button class="nav-btn" data-view="team" onclick="navigateWithMatrix('team')">THE TEAM</button></li>
+          <li><button class="nav-btn" data-view="lookbook" onclick="navigateWithMatrix('lookbook')">LOOKBOOK</button></li>
+          <li><button class="nav-btn" data-view="capabilities" onclick="navigateWithMatrix('capabilities')">CAPABILITIES</button></li>
+          <li><button class="nav-btn" data-view="contact" onclick="navigateWithMatrix('contact')">CONTACT</button></li>
         </ul>
       </nav>
     </header>
 
-    <!-- VIEW 1: HUB (HOME) -->
-    <section id="view-hub" class="view-section active">
-      <div class="hero-hub">
-        <div class="present-label">Initialed Entertainment Presents</div>
-        <h1>The <span>Clique</span></h1>
-        <div class="route-grid">
-          <div class="route-card" onclick="switchView('socials')">
-            <i class="fa-solid fa-user-ninja"></i>
-            <h3>Socials & Media</h3>
-            <p>Artist bio, streaming, music videos & projects.</p>
+    <main>
+      <!-- VIEW 1: HUB (HOME) -->
+      <section id="view-hub" class="view-section active">
+        <div class="hero-hub">
+          <div class="present-label">Initialed Entertainment Presents</div>
+          <h1>The <span>Clique</span></h1>
+          <p class="hero-sub">Select a creative universe below to explore our artist, sound architects, visual director, and creative lookbook.</p>
+
+          <!-- 3 Department Universe Cards -->
+          <div class="route-grid">
+            <div class="route-card card-artist" onclick="openTeamDept('artist')">
+              <div class="dept-avatar"><i class="fa-solid fa-microphone-lines"></i></div>
+              <span class="dept-role-tag">Artist & Visionary</span>
+              <h3>Initialed Endee (M.i.E)</h3>
+              <p>Purple Neon • Discography, music videos, Red Bull 64 Bars & artistic vision.</p>
+            </div>
+
+            <div class="route-card card-producer" onclick="openTeamDept('producer')">
+              <div class="dept-avatar"><i class="fa-solid fa-sliders"></i></div>
+              <span class="dept-role-tag">Architects of Sound</span>
+              <h3>MDP & SWAG4THEBAG</h3>
+              <p>Blue & Crimson Neon • Beat architecture, production credits & sound design.</p>
+            </div>
+
+            <div class="route-card card-director" onclick="openTeamDept('director')">
+              <div class="dept-avatar"><i class="fa-solid fa-camera-retro"></i></div>
+              <span class="dept-role-tag">Creative Director</span>
+              <h3>ShotByRafeeq</h3>
+              <p>Gold & Purple Neon • Cinematic music videos, live culture & visual storytelling.</p>
+            </div>
           </div>
-          <div class="route-card" onclick="switchView('merch')">
-            <i class="fa-solid fa-shirt"></i>
-            <h3>Merch</h3>
-            <p>Official gear & fan community storefront.</p>
+
+          <!-- Lookbook & Capabilities Quick Entry -->
+          <div class="hub-quick-bar">
+            <button class="btn-primary" onclick="navigateWithMatrix('lookbook')">
+              <i class="fa-solid fa-crown"></i> Founders Collection Lookbook — "Only 100 Pieces Ever Made"
+            </button>
+            <button class="btn-secondary" onclick="navigateWithMatrix('capabilities')">
+              <i class="fa-solid fa-layer-group"></i> Creative & Production Capabilities
+            </button>
           </div>
-          <div class="route-card" onclick="switchView('services')">
-            <i class="fa-solid fa-sliders"></i>
-            <h3>Services</h3>
-            <p>Studio bookings, price catalogue & creative media packages.</p>
+        </div>
+      </section>
+
+      <!-- VIEW 2: THE TEAM -->
+      <section id="view-team" class="view-section">
+        <h2 class="section-title">> THE TEAM</h2>
+        <p class="section-subtitle">Select a department icon below to enter their creative universe.</p>
+
+        <!-- Department Heading + Icon Selector -->
+        <div class="team-selector-grid">
+          <button class="team-dept-btn dept-artist active" id="btn-dept-artist" onclick="switchTeamDept('artist')">
+            <strong>ARTIST</strong>
+            <div class="dept-icon-under"><i class="fa-solid fa-microphone-lines"></i></div>
+            <span style="font-size:0.82rem; color:var(--purple-light);">Initialed Endee (M.i.E)</span>
+          </button>
+
+          <button class="team-dept-btn dept-producer" id="btn-dept-producer" onclick="switchTeamDept('producer')">
+            <strong>PRODUCERS</strong>
+            <div class="dept-icon-under"><i class="fa-solid fa-wave-square"></i></div>
+            <span style="font-size:0.82rem; color:var(--blue-neon);">MDP & SWAG4THEBAG</span>
+          </button>
+
+          <button class="team-dept-btn dept-director" id="btn-dept-director" onclick="switchTeamDept('director')">
+            <strong>CREATIVE DIRECTOR</strong>
+            <div class="dept-icon-under"><i class="fa-solid fa-film"></i></div>
+            <span style="font-size:0.82rem; color:var(--gold-neon);">ShotByRafeeq</span>
+          </button>
+        </div>
+
+        <!-- DEPARTMENT 1: ARTIST - INITIALED ENDEE (M.i.E) -->
+        <div id="team-artist" class="team-pane active">
+          <div class="card">
+            <span class="pillar-badge">01 // Biography & Vision</span>
+            <h3 style="color: var(--purple-light); margin-bottom: 12px;">Initialed Endee (M.i.E)</h3>
+            <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 12px;">
+              Initialed Endee (also known as M.i.E) is a Cape Town-based recording artist, producer, and creative director leading Initialed Entertainment. Merging corporate media strategy with raw artistic expression, he turns ambitious creative concepts into polished, release-ready experiences.
+            </p>
+            <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 12px;">
+              A two-time Red Bull 64 Bars performer, Endee commands the mic with precision and presence. His catalog—spanning from his early LiL kid sessions to the <em>Forbidden Heart</em> EP and singles like <em>Lightwork</em> and <em>Eternal (Free$tyle)</em>—is built on deep collaboration across the South African hip-hop circuit. Currently, he is locked in with producer and DJ MDP, crafting some of his best work to date alongside upcoming joint releases. His broader discography features collaborations with King Klutch (<em>From the Kaap</em>, <em>Feisty</em>), Nexus ZA and Swag4TheBagBeats (<em>Drip Check</em>), Billy Brvndxne (<em>Senorita</em>), Dub.L.C (<em>You</em>), Boast NDK (<em>GSh!t</em>), Awakened Records ZA (<em>Lightwork</em>), Jade Alonzo (<em>Half Full</em>, <em>ABC</em>), TheOneAndOnly DMG, and SCXTT3RBRXIN MC (<em>lowkey</em>).
+            </p>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+              Beyond his own artistry, Initialed Endee leads a multidisciplinary creative collective built to elevate independent talent and forward-thinking culture through studio engineering, beat production, visual direction, and brand storytelling.
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="pillar-badge">02 // Streaming Platforms & Channels</span>
+            <div class="grid-3" style="margin-top: 8px;">
+              <a href="https://open.spotify.com/artist/1jZRmG0jWORdTFNow90atA" target="_blank" rel="noopener noreferrer" class="btn-secondary"><i class="fa-brands fa-spotify" style="color: #1db954;"></i> Spotify</a>
+              <a href="https://music.apple.com" target="_blank" rel="noopener noreferrer" class="btn-secondary"><i class="fa-brands fa-apple"></i> Apple Music</a>
+              <a href="https://www.youtube.com/@initialed_endee" target="_blank" rel="noopener noreferrer" class="btn-secondary"><i class="fa-brands fa-youtube" style="color: #ff0000;"></i> YouTube (@initialed_endee)</a>
+              <a href="https://music.youtube.com" target="_blank" rel="noopener noreferrer" class="btn-secondary"><i class="fa-solid fa-circle-play" style="color: #ff0000;"></i> YouTube Music</a>
+              <a href="https://www.tiktok.com/@initialed_endee" target="_blank" rel="noopener noreferrer" class="btn-secondary"><i class="fa-brands fa-tiktok"></i> TikTok</a>
+              <a href="https://www.instagram.com/Initialed_endee" target="_blank" rel="noopener noreferrer" class="btn-secondary"><i class="fa-brands fa-instagram" style="color: #e1306c;"></i> Instagram</a>
+              <a href="https://m.facebook.com/p/Initialed-Endee-100068707518303/" target="_blank" rel="noopener noreferrer" class="btn-secondary"><i class="fa-brands fa-facebook" style="color: #1877f2;"></i> Facebook</a>
+              <a href="https://on.soundcloud.com/LBsNk8vXKwnRrVS3A" target="_blank" rel="noopener noreferrer" class="btn-secondary"><i class="fa-brands fa-soundcloud" style="color: #ff5500;"></i> SoundCloud</a>
+              <a href="https://audiomack.com/initialed_endee" target="_blank" rel="noopener noreferrer" class="btn-secondary"><i class="fa-solid fa-music" style="color: #ffa500;"></i> Audiomack</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="pillar-badge">03 // Featured Releases & Music Videos</span>
+            <div class="grid-3" style="margin-top: 8px;">
+              <div>
+                <h4 style="margin-bottom:4px;">Kaapstad ft. King Klutch</h4>
+                <div class="video-wrapper">
+                  <iframe src="https://www.youtube.com/embed/I7KX11Y4Wq4" title="Kaapstad Music Video" allowfullscreen></iframe>
+                </div>
+              </div>
+              <div>
+                <h4 style="margin-bottom:4px;">Eternal (Free$tyle)</h4>
+                <div class="video-wrapper">
+                  <iframe src="https://www.youtube.com/embed/vdxB36jFIyU" title="Eternal Freestyle" allowfullscreen></iframe>
+                </div>
+              </div>
+              <div>
+                <h4 style="margin-bottom:4px;">Lightwork</h4>
+                <div class="video-wrapper">
+                  <iframe src="https://www.youtube.com/embed/Mqx4DDDMaL4" title="Lightwork" allowfullscreen></iframe>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="pillar-badge">04 // Singles & EP Collection</span>
+            <div class="grid-3" style="margin-top: 8px;">
+              <div style="border:1px solid var(--border-color); padding:16px; border-radius:6px;">
+                <h4>Forbidden Heart EP</h4>
+                <p style="color: var(--text-muted); font-size: 0.85rem; margin: 8px 0 14px;">Flagship EP project from Initialed Entertainment.</p>
+                <a href="https://open.spotify.com/album/7uAbRkXhRjH4yZlre2E9V2" target="_blank" rel="noopener noreferrer" class="btn-primary"><i class="fa-brands fa-spotify"></i> Stream EP</a>
+              </div>
+              <div style="border:1px solid var(--border-color); padding:16px; border-radius:6px;">
+                <h4>Singles & Collaborations</h4>
+                <p style="color: var(--text-muted); font-size: 0.85rem; margin: 8px 0 14px;">From the Kaap, Feisty, Drip Check, Senorita, Half Full, ABC & lowkey.</p>
+                <a href="https://open.spotify.com/album/7yXlljD8dbTNzs5zmDiAB7" target="_blank" rel="noopener noreferrer" class="btn-primary"><i class="fa-solid fa-compact-disc"></i> Full Catalogue</a>
+              </div>
+              <div style="border:1px solid var(--border-color); padding:16px; border-radius:6px;">
+                <h4>Upcoming Joint Releases</h4>
+                <p style="color: var(--text-muted); font-size: 0.85rem; margin: 8px 0 14px;">New studio sessions locked in with producer & DJ MDP.</p>
+                <button onclick="navigateWithMatrix('contact')" class="btn-secondary">Connect With Us</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="pillar-badge">05 // Artist Focus & Collaborations</span>
+            <p style="color: var(--text-muted); font-size: 0.85rem;">
+              Live Performances • Event Appearances • Featured Verses • Songwriting • Brand Partnerships • Music Licensing • Artist Development • Creative Campaigns.
+            </p>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- VIEW 2: SOCIALS & MEDIA (Merged with About & Projects) -->
-    <section id="view-socials" class="view-section">
-      <h2 class="section-title">> SOCIALS & MEDIA</h2>
-      <p class="section-subtitle">Overview, biography, official music channels, video releases, and projects.</p>
-      
-      <!-- Roles Grid (Overview First) -->
-      <div class="grid-3" style="margin-bottom: 20px;">
-        <div class="card">
-          <i class="fa-solid fa-record-vinyl" style="font-size: 1.5rem; color: var(--purple-primary); margin-bottom: 10px;"></i>
-          <h3>Producer</h3>
-          <p style="color: var(--text-muted); font-size: 0.85rem;">Professional studio recording, beat composition, mixing and mastering.</p>
+        <!-- DEPARTMENT 2: PRODUCERS - MDP & SWAG4THEBAG -->
+        <div id="team-producer" class="team-pane">
+          <div class="grid-2">
+            <div class="card" style="border-color: rgba(56, 189, 248, 0.45);">
+              <span class="pillar-badge" style="color:var(--blue-neon); border-color:var(--blue-neon);">01A // Architect of Sound</span>
+              <h3 style="color: var(--blue-neon); margin-bottom: 10px;">
+                MDP — Producer & DJ
+                <span class="eq-bars"><span></span><span></span><span></span><span></span></span>
+              </h3>
+              <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 10px;">
+                Producer, composer, and architect of sound crafting modern sonic landscapes across South African hip-hop and contemporary urban music. Blending precision rhythm design with atmospheric instrumentation, MDP engineers records built for club impact and streaming longevity.
+              </p>
+              <p style="color: var(--text-muted); font-size: 0.85rem;">
+                Currently locked in with Initialed Endee on flagship upcoming joint releases, executive production, and custom artist sound development.
+              </p>
+            </div>
+
+            <div class="card" style="border-color: rgba(244, 63, 94, 0.45);">
+              <span class="pillar-badge" style="color:var(--crimson-neon); border-color:var(--crimson-neon);">01B // Beatmaker & Sound Architect</span>
+              <h3 style="color: var(--crimson-neon); margin-bottom: 10px;">SWAG4THEBAG (Swag4TheBagBeats)</h3>
+              <p style="color: var(--text-main); font-size: 0.85rem; font-style: italic; margin-bottom: 10px;">
+                "Every beat starts as an idea and becomes an experience."
+              </p>
+              <p style="color: var(--text-muted); font-size: 0.9rem;">
+                Driven by hustle, street culture, and heavy bass architecture. Known for high-energy production credits including <em>Drip Check</em>, SWAG4THEBAG delivers hard-hitting instrumentals, custom beat packs, and creator-focused studio drops.
+              </p>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="pillar-badge" style="color:var(--blue-neon); border-color:var(--blue-neon);">02 // Producer Platforms & Channels</span>
+            <div class="grid-3" style="margin-top: 8px;">
+              <a href="https://www.beatstars.com/initialed3ndee" target="_blank" rel="noopener noreferrer" class="btn-secondary"><i class="fa-solid fa-sliders" style="color: var(--crimson-neon);"></i> BeatStars Catalogue</a>
+              <a href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" class="btn-secondary"><i class="fa-brands fa-spotify" style="color: #1db954;"></i> Spotify Credits</a>
+              <a href="https://www.youtube.com/@initialed_endee" target="_blank" rel="noopener noreferrer" class="btn-secondary"><i class="fa-brands fa-youtube" style="color: #ff0000;"></i> YouTube Beat Channel</a>
+              <a href="https://soundcloud.com" target="_blank" rel="noopener noreferrer" class="btn-secondary"><i class="fa-brands fa-soundcloud" style="color: #ff5500;"></i> SoundCloud</a>
+              <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="btn-secondary"><i class="fa-brands fa-instagram" style="color: #e1306c;"></i> Instagram</a>
+              <a href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" class="btn-secondary"><i class="fa-brands fa-tiktok"></i> TikTok Studio Sessions</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="pillar-badge" style="color:var(--blue-neon); border-color:var(--blue-neon);">03 & 04 // Production Catalogue & Credits</span>
+            <div class="grid-3" style="margin-top: 8px;">
+              <div style="border:1px solid var(--border-color); padding:16px; border-radius:6px;">
+                <h4>Instrumental & Beat Catalogue</h4>
+                <p style="color: var(--text-muted); font-size: 0.85rem; margin: 8px 0 14px;">Original hip-hop, trap, and atmospheric instrumentals crafted in-house.</p>
+                <a href="https://www.beatstars.com/initialed3ndee" target="_blank" rel="noopener noreferrer" class="btn-primary">Listen on BeatStars</a>
+              </div>
+              <div style="border:1px solid var(--border-color); padding:16px; border-radius:6px;">
+                <h4>Sound & Sample Packs</h4>
+                <p style="color: var(--text-muted); font-size: 0.85rem; margin: 8px 0 14px;">Custom drum kits, 808 architectures, and melody loops for FL Studio, Ableton & Logic.</p>
+                <button onclick="navigateWithMatrix('lookbook')" class="btn-secondary">Explore Studio Gear</button>
+              </div>
+              <div style="border:1px solid var(--border-color); padding:16px; border-radius:6px;">
+                <h4>Featured Credits</h4>
+                <p style="color: var(--text-muted); font-size: 0.85rem; margin: 8px 0 14px;">Drip Check, upcoming MDP x Endee joint projects, and commercial soundtracks.</p>
+                <button onclick="navigateWithMatrix('contact')" class="btn-secondary">Collaborate in Studio</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="pillar-badge" style="color:var(--blue-neon); border-color:var(--blue-neon);">05 // Sound Engineering & Production Focus</span>
+            <p style="color: var(--text-muted); font-size: 0.85rem;">
+              Beat Production • Custom Instrumentals • Song Arrangement • Mixing • Mastering • Vocal Production • Sound Design • Film Scoring • Commercial Production • Artist Development.
+            </p>
+          </div>
         </div>
-        <div class="card">
-          <i class="fa-solid fa-microphone-lines" style="font-size: 1.5rem; color: var(--purple-primary); margin-bottom: 10px;"></i>
-          <h3>Artist</h3>
-          <p style="color: var(--text-muted); font-size: 0.85rem;">Original releases across all digital streaming platforms.</p>
+
+        <!-- DEPARTMENT 3: CREATIVE DIRECTOR - SHOTBYRAFEEQ -->
+        <div id="team-director" class="team-pane">
+          <div class="card" style="border-color: rgba(251, 191, 36, 0.45);">
+            <span class="pillar-badge" style="color:var(--gold-neon); border-color:var(--gold-neon);">01 // Visual Direction & Vision</span>
+            <h3 style="color: var(--gold-neon); margin-bottom: 12px;">ShotByRafeeq (Rafeeq September)</h3>
+            <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 12px;">
+              Acclaimed Cape Town sports, culture, and live-event cinematographer leading visual storytelling for Initialed Entertainment. Rafeeq translates high-energy music, street culture, and brand narratives into cinematic music videos, live showreels, and visual campaigns.
+            </p>
+            <p style="color: var(--text-muted); font-size: 0.88rem;">
+              Working alongside frequent visual collaborators Jade Alonzo, VOS Media, Nathmie Davids, JWD Photography, and Hybrid Creativity to deliver industry-grade visual execution.
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="pillar-badge" style="color:var(--gold-neon); border-color:var(--gold-neon);">02 // Visual Channels & Portfolio Links</span>
+            <div class="grid-3" style="margin-top: 8px;">
+              <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="btn-secondary"><i class="fa-brands fa-instagram" style="color: var(--gold-neon);"></i> Instagram (@ShotByRafeeq)</a>
+              <a href="https://www.youtube.com/@initialed_endee" target="_blank" rel="noopener noreferrer" class="btn-secondary"><i class="fa-brands fa-youtube" style="color: #ff0000;"></i> YouTube Visuals</a>
+              <a href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" class="btn-secondary"><i class="fa-brands fa-tiktok"></i> TikTok Reels</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="pillar-badge" style="color:var(--gold-neon); border-color:var(--gold-neon);">03 & 04 // Creative Portfolio & Showreels</span>
+            <div class="grid-3" style="margin-top: 8px;">
+              <div style="border:1px solid var(--border-color); padding:16px; border-radius:6px;">
+                <h4>Music Video Direction</h4>
+                <p style="color: var(--text-muted); font-size: 0.85rem; margin: 8px 0 14px;">High-definition music videos, narrative treatment, and dynamic color grading.</p>
+                <button onclick="switchTeamDept('artist')" class="btn-secondary">Watch Visuals</button>
+              </div>
+              <div style="border:1px solid var(--border-color); padding:16px; border-radius:6px;">
+                <h4>Sports, Culture & Live Events</h4>
+                <p style="color: var(--text-muted); font-size: 0.85rem; margin: 8px 0 14px;">Fast-paced event recaps, behind-the-scenes documentaries, and live performance capture.</p>
+                <button onclick="navigateWithMatrix('contact')" class="btn-secondary">View Showreel Info</button>
+              </div>
+              <div style="border:1px solid var(--border-color); padding:16px; border-radius:6px;">
+                <h4>Commercial & Brand Campaigns</h4>
+                <p style="color: var(--text-muted); font-size: 0.85rem; margin: 8px 0 14px;">Editorial photography, product lookbooks, and social media visual storytelling.</p>
+                <button onclick="navigateWithMatrix('capabilities')" class="btn-primary">Explore Capabilities</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="pillar-badge" style="color:var(--gold-neon); border-color:var(--gold-neon);">05 // Creative Direction & Production Focus</span>
+            <p style="color: var(--text-muted); font-size: 0.85rem;">
+              Music Video Production • Commercial Videography • Event Coverage • Photography Services • Social Media Content Creation • Brand Storytelling • Creative Direction.
+            </p>
+          </div>
         </div>
-        <div class="card">
-          <i class="fa-solid fa-photo-film" style="font-size: 1.5rem; color: var(--purple-primary); margin-bottom: 10px;"></i>
-          <h3>Creative Director</h3>
-          <p style="color: var(--text-muted); font-size: 0.85rem;">Music videos, visual aesthetics, artwork, and branding execution.</p>
+      </section>
+
+      <!-- VIEW 3: LOOKBOOK & APPAREL SHOWCASE -->
+      <section id="view-lookbook" class="view-section">
+        <h2 class="section-title">> APPAREL & CREATIVE LOOKBOOK</h2>
+        <p class="section-subtitle">Luxury streetwear capsules inspired by music, creativity, and culture.</p>
+
+        <div class="showcase-tabs">
+          <button class="tab-btn active" onclick="switchShowcase('founders', this)">Founders Collection</button>
+          <button class="tab-btn" onclick="switchShowcase('artists', this)">Artist Capsules</button>
+          <button class="tab-btn" onclick="switchShowcase('apparel', this)">Streetwear Essentials</button>
+          <button class="tab-btn" onclick="switchShowcase('studio', this)">Creator & Studio Gear</button>
+          <button class="tab-btn" onclick="switchShowcase('artwork', this)">Posters & Artwork</button>
         </div>
-      </div>
 
-      <!-- Artist Bio (Detailed Breakdown) -->
-      <div class="card" style="margin-bottom: 20px;">
-        <h3 style="color: var(--purple-light); margin-bottom: 12px;">Initialed Endee (M.i.E)</h3>
-        <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 14px;">
-          Initialed Endee (also known as M.i.E) is a Cape Town-based recording artist, producer, and creative director leading Initialed Entertainment. Merging corporate media strategy with raw artistic expression, he turns ambitious creative concepts into polished, release-ready experiences.
-        </p>
-        <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 14px;">
-          A two-time Red Bull 64 Bars performer, Endee commands the mic with precision and presence. His catalog—spanning from his early LiL kid sessions to the <em>Forbidden Heart</em> EP and singles like <em>Lightwork</em> and <em>Eternal (Free$tyle)</em>—is built on deep collaboration across the South African hip-hop circuit. Currently, he is locked in with producer and DJ MDP, crafting some of his best work to date alongside upcoming joint releases. His broader discography features collaborations with King Klutch (<em>From the Kaap</em>, <em>Feisty</em>), Nexus ZA and Swag4TheBagBeats (<em>Drip Check</em>), Billy Brvndxne (<em>Senorita</em>), Dub.L.C (<em>You</em>), Boast NDK (<em>GSh!t</em>), Awakened Records ZA (<em>Lightwork</em>), Jade Alonzo (<em>Half Full</em>, <em>ABC</em>), TheOneAndOnly DMG, and SCXTT3RBRXIN MC (<em>lowkey</em>).
-        </p>
-        <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 14px;">
-          Visual storytelling is equally central to his brand. Endee regularly partners with acclaimed Cape Town sports, culture, and live-event cinematographer ShotByRafeeq (Rafeeq September) alongside frequent musical and visual collaborator Jade Alonzo—supported by VOS Media, Nathmie Davids, JWD Photography, and Hybrid Creativity—to translate his sound into high-energy music videos and visual campaigns.
-        </p>
-        <p style="color: var(--text-muted); font-size: 0.95rem;">
-          Beyond his own artistry, Initialed Endee runs a full-service creative agency built to elevate independent talent and forward-thinking brands through studio engineering, beat production, visual direction, web design, and brand execution.
-        </p>
-      </div>
+        <!-- TAB 1: FOUNDERS COLLECTION -->
+        <div id="pane-founders" class="showcase-pane active">
+          <div class="card" style="border-color: var(--purple-primary); margin-bottom: 20px;">
+            <span class="edition-badge">CAPSULE DROP • ONLY 100 PIECES EVER MADE</span>
+            <h3 style="color: var(--purple-light);">Founders Collection</h3>
+            <p style="color: var(--text-muted); font-size: 0.88rem;">Luxury streetwear inspired by music, creativity, and culture. Numbered editions crafted for the founding supporters of Initialed Entertainment.</p>
+          </div>
 
-      <!-- Streaming Platforms -->
-      <div class="card" style="margin-bottom: 20px;">
-        <h3 style="color: var(--purple-light); margin-bottom: 10px;">Streaming Platforms & Channels</h3>
-        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 16px;">
-          Listen to official singles, albums, and video releases.
-        </p>
-        <div style="display:flex; flex-direction: column; gap: 10px;">
-          <a href="https://www.youtube.com/@initialed_endee" target="_blank" class="btn-secondary"><i class="fa-brands fa-youtube" style="color: #ff0000;"></i> Official YouTube Channel (@initialed_endee)</a>
-          <a href="https://open.spotify.com/artist/1jZRmG0jWORdTFNow90atA" target="_blank" class="btn-secondary"><i class="fa-brands fa-spotify" style="color: #1db954;"></i> Spotify</a>
-          <a href="https://audiomack.com/initialed_endee" target="_blank" class="btn-secondary"><i class="fa-solid fa-music" style="color: #ffa500;"></i> Audiomack</a>
-          <a href="https://on.soundcloud.com/LBsNk8vXKwnRrVS3A" target="_blank" class="btn-secondary"><i class="fa-brands fa-soundcloud" style="color: #ff5500;"></i> SoundCloud</a>
-          <a href="https://www.instagram.com/Initialed_endee" target="_blank" class="btn-secondary"><i class="fa-brands fa-instagram" style="color: #e1306c;"></i> Instagram</a>
-          <a href="https://www.tiktok.com/@initialed_endee" target="_blank" class="btn-secondary"><i class="fa-brands fa-tiktok"></i> TikTok</a>
+          <div class="showcase-grid">
+            <div class="showcase-card">
+              <div>
+                <span class="edition-badge">100 Units Worldwide</span>
+                <h4>Founders Heavyweight Hoodie</h4>
+                <p style="color: var(--text-muted); font-size: 0.82rem; margin-top: 6px;">Premium heavyweight oversized hoodie featuring embroidered Initialed Entertainment branding.</p>
+                <ul class="spec-list">
+                  <li>450gsm heavyweight cotton</li>
+                  <li>Embroidered branding</li>
+                  <li>Numbered edition</li>
+                  <li>Luxury presentation packaging</li>
+                  <li>Certificate of Authenticity</li>
+                </ul>
+              </div>
+              <span class="btn-secondary" style="cursor:default;">Founders Archive</span>
+            </div>
+
+            <div class="showcase-card">
+              <div>
+                <span class="edition-badge">Numbered Edition</span>
+                <h4>Founders Signature Tee</h4>
+                <p style="color: var(--text-muted); font-size: 0.82rem; margin-top: 6px;">Luxury oversized t-shirt designed for the founding supporters of Initialed Entertainment.</p>
+                <ul class="spec-list">
+                  <li>280gsm combed cotton</li>
+                  <li>Oversized streetwear silhouette</li>
+                  <li>Embroidered chest logo</li>
+                  <li>Numbered edition</li>
+                </ul>
+              </div>
+              <span class="btn-secondary" style="cursor:default;">Founders Archive</span>
+            </div>
+
+            <div class="showcase-card">
+              <div>
+                <span class="edition-badge">Only 25 Editions</span>
+                <h4>Founders Collector Box</h4>
+                <p style="color: var(--text-muted); font-size: 0.82rem; margin-top: 6px;">Curated collector's box set combining flagship garments and signed physical artifacts.</p>
+                <ul class="spec-list">
+                  <li>Founders Heavyweight Hoodie</li>
+                  <li>Founders Signature Tee</li>
+                  <li>Signed Archival Poster</li>
+                  <li>Numbered Founder Card</li>
+                  <li>Certificate of Authenticity</li>
+                </ul>
+              </div>
+              <span class="btn-secondary" style="cursor:default;">Collector Series</span>
+            </div>
+          </div>
         </div>
-      </div>
 
-      <!-- Featured Music Videos -->
-      <div class="card" style="margin-bottom: 20px;">
-        <h3 style="margin-bottom: 5px;">Kaapstad ft. King Klutch</h3>
-        <p style="color: var(--text-muted); font-size: 0.85rem;">Official music video stream.</p>
-        <div class="video-wrapper">
-          <iframe src="https://www.youtube.com/embed/I7KX11Y4Wq4" title="Kaapstad Music Video" allowfullscreen></iframe>
+        <!-- TAB 2: ARTIST CAPSULES (MDP & SWAG4THEBAG) -->
+        <div id="pane-artists" class="showcase-pane">
+          <h3 style="color: var(--blue-neon); margin-bottom: 12px;">> MDP Capsule</h3>
+          <div class="showcase-grid">
+            <div class="showcase-card">
+              <div>
+                <h4>Never Fold Tee</h4>
+                <ul class="spec-list">
+                  <li>Colorways: Black, White, Sand</li>
+                  <li>Official MDP artist release</li>
+                </ul>
+              </div>
+              <span class="btn-secondary" style="cursor:default;">Artist Capsule</span>
+            </div>
+
+            <div class="showcase-card">
+              <div>
+                <span class="edition-badge">50 Pieces Only</span>
+                <h4>Pain Memorial Hoodie</h4>
+                <p style="color: var(--text-muted); font-size: 0.82rem; margin-top: 6px;">Inspired by the song "Pain".</p>
+                <ul class="spec-list">
+                  <li>Premium embroidery</li>
+                  <li>Limited capsule release</li>
+                  <li>Custom memorial artwork</li>
+                </ul>
+              </div>
+              <span class="btn-secondary" style="cursor:default;">Limited Release</span>
+            </div>
+
+            <div class="showcase-card">
+              <div>
+                <h4>MDP Poster Collection</h4>
+                <ul class="spec-list">
+                  <li>Formats: A4, A3, A2</li>
+                  <li>High-gloss archival print</li>
+                </ul>
+              </div>
+              <span class="btn-secondary" style="cursor:default;">Print Series</span>
+            </div>
+          </div>
+
+          <h3 style="color: var(--crimson-neon); margin: 20px 0 12px;">> SWAG4THEBAG Capsule</h3>
+          <div class="showcase-grid">
+            <div class="showcase-card">
+              <div>
+                <h4>Producer Edition Hoodie</h4>
+                <p style="color: var(--text-muted); font-size: 0.82rem; margin-top: 6px;">Designed for producers and sound creators.</p>
+                <ul class="spec-list">
+                  <li>Studio-themed artwork</li>
+                  <li>Embroidered producer branding</li>
+                  <li>Heavyweight fleece construction</li>
+                </ul>
+              </div>
+              <span class="btn-secondary" style="cursor:default;">Producer Capsule</span>
+            </div>
+
+            <div class="showcase-card">
+              <div>
+                <h4>Beatmaker Tee</h4>
+                <ul class="spec-list">
+                  <li>Oversized studio fit</li>
+                  <li>Custom waveform graphics</li>
+                  <li>SWAG4THEBAG insignia</li>
+                </ul>
+              </div>
+              <span class="btn-secondary" style="cursor:default;">Producer Capsule</span>
+            </div>
+
+            <div class="showcase-card">
+              <div>
+                <h4>Producer Desk Mat</h4>
+                <p style="color: var(--text-muted); font-size: 0.82rem; margin-top: 6px;">Built for FL Studio, Ableton, Logic Pro & Cubase workflows.</p>
+                <ul class="spec-list">
+                  <li>Extended studio surface</li>
+                  <li>Non-slip acoustic base</li>
+                </ul>
+              </div>
+              <span class="btn-secondary" style="cursor:default;">Studio Hardware</span>
+            </div>
+          </div>
         </div>
-      </div>
 
-      <div class="card" style="margin-bottom: 20px;">
-        <h3 style="margin-bottom: 5px;">Eternal Freestyle</h3>
-        <p style="color: var(--text-muted); font-size: 0.85rem;">Official freestyle release.</p>
-        <div class="video-wrapper">
-          <iframe src="https://www.youtube.com/embed/vdxB36jFIyU" title="Eternal Freestyle" allowfullscreen></iframe>
+        <!-- TAB 3: STREETWEAR ESSENTIALS -->
+        <div id="pane-apparel" class="showcase-pane">
+          <div class="showcase-grid">
+            <div class="showcase-card">
+              <div>
+                <h4>Tees & Tops</h4>
+                <ul class="spec-list">
+                  <li>Classic Logo Tee</li>
+                  <li>Oversized Streetwear Tee</li>
+                  <li>Signature Embroidered Tee</li>
+                </ul>
+              </div>
+              <span class="btn-secondary" style="cursor:default;">Core Line</span>
+            </div>
+
+            <div class="showcase-card">
+              <div>
+                <h4>Hoodies & Fleece</h4>
+                <ul class="spec-list">
+                  <li>Essential Hoodie</li>
+                  <li>Premium Embroidered Hoodie</li>
+                  <li>Limited Edition Capsule Hoodie</li>
+                </ul>
+              </div>
+              <span class="btn-secondary" style="cursor:default;">Core Line</span>
+            </div>
+
+            <div class="showcase-card">
+              <div>
+                <h4>Outerwear & Tracksuits</h4>
+                <ul class="spec-list">
+                  <li>Initialed Varsity Jacket</li>
+                  <li>Tactical Bomber Jacket</li>
+                  <li>Signature Two-Piece Tracksuit</li>
+                </ul>
+              </div>
+              <span class="btn-secondary" style="cursor:default;">Outerwear</span>
+            </div>
+          </div>
         </div>
-      </div>
 
-      <div class="card" style="margin-bottom: 20px;">
-        <h3 style="margin-bottom: 5px;">Lightwork</h3>
-        <p style="color: var(--text-muted); font-size: 0.85rem;">Official music video stream.</p>
-        <div class="video-wrapper">
-          <iframe src="https://www.youtube.com/embed/Mqx4DDDMaL4" title="Lightwork" allowfullscreen></iframe>
+        <!-- TAB 4: CREATOR & STUDIO GEAR -->
+        <div id="pane-studio" class="showcase-pane">
+          <div class="showcase-grid">
+            <div class="showcase-card">
+              <div>
+                <h4 style="color: var(--blue-neon);">Made For Creators</h4>
+                <ul class="spec-list">
+                  <li>Producer Session Notebook</li>
+                  <li>Songwriter Lyric Journal</li>
+                  <li>Studio Acoustic Mousepad</li>
+                  <li>Extended DAW Desk Mat</li>
+                </ul>
+              </div>
+              <span class="btn-secondary" style="cursor:default;">Studio Collection</span>
+            </div>
+
+            <div class="showcase-card">
+              <div>
+                <h4 style="color: var(--purple-light);">Headwear & Carry</h4>
+                <ul class="spec-list">
+                  <li>Structured Snapback</li>
+                  <li>Embroidered Premium Snapback</li>
+                  <li>Woven Cuff Beanie</li>
+                  <li>Canvas Tote & Premium Duffel Bag</li>
+                </ul>
+              </div>
+              <span class="btn-secondary" style="cursor:default;">Accessories</span>
+            </div>
+
+            <div class="showcase-card">
+              <div>
+                <h4 style="color: var(--gold-neon);">Everyday Artifacts</h4>
+                <ul class="spec-list">
+                  <li>Matte Insulated Water Bottle</li>
+                  <li>Studio Ceramic Mug</li>
+                  <li>Engraved Metal Keychain</li>
+                  <li>Woven Clique Wristband</li>
+                </ul>
+              </div>
+              <span class="btn-secondary" style="cursor:default;">Lifestyle</span>
+            </div>
+          </div>
         </div>
-      </div>
 
-      <!-- Projects & Creative Work Highlights -->
-      <div class="grid-3" style="margin-bottom: 20px;">
-        <div class="card">
-          <h4>Forbidden Heart EP</h4>
-          <p style="color: var(--text-muted); font-size: 0.85rem; margin: 8px 0 16px;">The project that changed everything. Featured release from Initialed Entertainment.</p>
-          <a href="https://open.spotify.com/album/7uAbRkXhRjH4yZlre2E9V2" target="_blank" class="btn-primary"><i class="fa-brands fa-spotify"></i> Listen on Spotify</a>
+        <!-- TAB 5: POSTERS & ARTWORK -->
+        <div id="pane-artwork" class="showcase-pane">
+          <div class="showcase-grid">
+            <div class="showcase-card">
+              <div>
+                <h4>Artist Visual Prints</h4>
+                <p style="color: var(--text-muted); font-size: 0.82rem; margin-top: 6px;">Archival-grade posters featuring MDP, SWAG4THEBAG, and Initialed Entertainment cover art.</p>
+                <ul class="spec-list">
+                  <li>Sizes: A4, A3, A2</li>
+                  <li>Matte & high-gloss finishes</li>
+                </ul>
+              </div>
+              <span class="btn-secondary" style="cursor:default;">Visual Gallery</span>
+            </div>
+
+            <div class="showcase-card">
+              <div>
+                <h4>Gallery Canvas Prints</h4>
+                <p style="color: var(--text-muted); font-size: 0.82rem; margin-top: 6px;">Museum-wrapped stretched canvas pieces built for studios and creative spaces.</p>
+                <ul class="spec-list">
+                  <li>Solid timber frame</li>
+                  <li>Fade-resistant pigment inks</li>
+                </ul>
+              </div>
+              <span class="btn-secondary" style="cursor:default;">Studio Art</span>
+            </div>
+
+            <div class="showcase-card">
+              <div>
+                <span class="edition-badge">Numbered Editions</span>
+                <h4>Signed Collector Posters</h4>
+                <p style="color: var(--text-muted); font-size: 0.82rem; margin-top: 6px;">Hand-signed and individually numbered release posters from milestone drops.</p>
+                <ul class="spec-list">
+                  <li>Album launches & milestones</li>
+                  <li>Certificate of Authenticity</li>
+                </ul>
+              </div>
+              <span class="btn-secondary" style="cursor:default;">Signed Archive</span>
+            </div>
+          </div>
         </div>
-        <div class="card">
-          <h4>Singles & EPs Collection</h4>
-          <p style="color: var(--text-muted); font-size: 0.85rem; margin: 8px 0 16px;">Streaming albums, instrumentals, and engineered tracks.</p>
-          <a href="https://open.spotify.com/album/7yXlljD8dbTNzs5zmDiAB7" target="_blank" class="btn-primary"><i class="fa-solid fa-compact-disc"></i> View Collection</a>
-        </div>
-        <div class="card">
-          <h4>Gaming & Culture</h4>
-          <p style="color: var(--text-muted); font-size: 0.85rem; margin: 8px 0 16px;">Exploring interactive media, game sound design, soundscapes, and digital cultural shifts.</p>
-          <span class="btn-secondary" style="cursor: default;">Active Interest</span>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- VIEW 3: MERCH -->
-    <section id="view-merch" class="view-section">
-      <h2 class="section-title">> MERCH STOREFRONT</h2>
-      <p class="section-subtitle">Official apparel & fan marketplace.</p>
+      <!-- VIEW 4: CAPABILITIES & CREATIVE DISCIPLINES -->
+      <section id="view-capabilities" class="view-section">
+        <h2 class="section-title">> CREATIVE & PRODUCTION CAPABILITIES</h2>
+        <p class="section-subtitle">End-to-end audio engineering, beat architecture, visual production, and brand development.</p>
 
-      <div class="merch-tabs">
-        <button class="tab-btn active" onclick="switchMerch('endee', this)">Initialed Collection</button>
-        <button class="tab-btn" onclick="switchMerch('fan', this)">Fan Marketplace</button>
-      </div>
-
-      <div id="pane-endee" class="merch-pane active">
-        <div class="card">
-          <div style="height: 160px; background: rgba(18,18,22,0.8); display:flex; align-items:center; justify-content:center; color:var(--text-muted); font-size:0.8rem; margin-bottom:15px; border-radius: 4px;">[ 1000x1000 PNG ]</div>
-          <h4>Initialed Heavyweight Hoodie</h4>
-          <p style="color: var(--purple-light); margin: 6px 0 16px; font-weight: bold;">R 650.00</p>
-          <button class="btn-secondary">Inquire / Buy</button>
-        </div>
-        <div class="card">
-          <div style="height: 160px; background: rgba(18,18,22,0.8); display:flex; align-items:center; justify-content:center; color:var(--text-muted); font-size:0.8rem; margin-bottom:15px; border-radius: 4px;">[ 1000x1000 PNG ]</div>
-          <h4>Initialed Graphic Tee</h4>
-          <p style="color: var(--purple-light); margin: 6px 0 16px; font-weight: bold;">R 350.00</p>
-          <button class="btn-secondary">Inquire / Buy</button>
-        </div>
-      </div>
-
-      <div id="pane-fan" class="merch-pane">
-        <div class="card">
-          <div style="height: 160px; background: rgba(18,18,22,0.8); display:flex; align-items:center; justify-content:center; color:var(--text-muted); font-size:0.8rem; margin-bottom:15px; border-radius: 4px;">[ Fan Merch Drop ]</div>
-          <h4>Community Contributor Tee</h4>
-          <p style="color: var(--purple-light); margin: 6px 0 16px; font-weight: bold;">R 300.00</p>
-          <button class="btn-secondary">View Item</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- VIEW 4: SERVICES & PRICING CATALOGUE (UPGRADED TABBED LAYOUT) -->
-    <section id="view-services" class="view-section">
-      <h2 class="section-title">> SERVICES & PRICE CATALOGUE</h2>
-      <p class="section-subtitle">Professional studio recording, beat production, packages, and terms.</p>
-
-      <!-- Services Sub-Tabs -->
-      <div class="service-tabs">
-        <button class="service-tab-btn active" onclick="switchServiceTab('audio', this)"><i class="fa-solid fa-microphone"></i> Studio & Beats</button>
-        <button class="service-tab-btn" onclick="switchServiceTab('packages', this)"><i class="fa-solid fa-layer-group"></i> Creative Packages</button>
-        <button class="service-tab-btn" onclick="switchServiceTab('specials', this)"><i class="fa-solid fa-bolt"></i> Business & Monthly</button>
-        <button class="service-tab-btn" onclick="switchServiceTab('terms', this)"><i class="fa-solid fa-file-contract"></i> Contracts & T&Cs</button>
-      </div>
-
-      <!-- PANE 1: AUDIO & STUDIO -->
-      <div id="service-audio" class="service-pane active">
         <div class="grid-3">
           <div class="card">
-            <h3 style="color: var(--purple-light); margin-bottom: 10px;">Studio Recording</h3>
-            <table class="price-table">
-              <tr><th>Service</th><th>Price</th></tr>
-              <tr><td>1 Hour Session</td><td><span class="price">R200</span></td></tr>
-              <tr><td>3 Hour Block</td><td><span class="price">R500</span></td></tr>
-              <tr><td>5 Hour Block</td><td><span class="price">R900</span></td></tr>
-              <tr><td>Full Day (8 Hours)</td><td><span class="price">R1,500</span></td></tr>
-            </table>
-            <a href="#contact" onclick="switchView('contact')" class="btn-primary" style="margin-top: 10px;">Book Studio Session</a>
+            <i class="fa-solid fa-microphone-lines" style="font-size: 1.6rem; color: var(--purple-primary); margin-bottom: 12px;"></i>
+            <h3 style="color: var(--purple-light); margin-bottom: 8px;">Studio Recording & Engineering</h3>
+            <p style="color: var(--text-muted); font-size: 0.86rem; margin-bottom: 12px;">
+              Dedicated tracking sessions, vocal production, mixing, and mastering engineered for streaming-ready clarity.
+            </p>
+            <ul class="spec-list">
+              <li>Vocal Tracking & Arrangement</li>
+              <li>Industry Mixing & Mastering</li>
+              <li>EP & Album Executive Production</li>
+            </ul>
           </div>
 
           <div class="card">
-            <h3 style="color: var(--purple-light); margin-bottom: 10px;">Beat Production</h3>
-            <table class="price-table">
-              <tr><th>Service</th><th>Price</th></tr>
-              <tr><td>Basic Beat</td><td><span class="price">R500</span></td></tr>
-              <tr><td>Premium Beat</td><td><span class="price">R1,000</span></td></tr>
-              <tr><td>Exclusive Beat</td><td><span class="price">R2,000</span></td></tr>
-            </table>
-            <a href="https://www.beatstars.com/initialed3ndee" target="_blank" class="btn-primary" style="margin-top: 10px;">Buy Beats (BeatStars)</a>
+            <i class="fa-solid fa-sliders" style="font-size: 1.6rem; color: var(--blue-neon); margin-bottom: 12px;"></i>
+            <h3 style="color: var(--blue-neon); margin-bottom: 8px;">Beat Architecture & Sound Design</h3>
+            <p style="color: var(--text-muted); font-size: 0.86rem; margin-bottom: 12px;">
+              Custom instrumentals, original compositions, and sonic branding led by MDP and SWAG4THEBAG.
+            </p>
+            <ul class="spec-list">
+              <li>Custom Instrumentals & Exclusive Beats</li>
+              <li>Sound & Sample Pack Design</li>
+              <li>Commercial & Film Scoring</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <i class="fa-solid fa-camera-retro" style="font-size: 1.6rem; color: var(--gold-neon); margin-bottom: 12px;"></i>
+            <h3 style="color: var(--gold-neon); margin-bottom: 8px;">Visual Direction & Cinematography</h3>
+            <p style="color: var(--text-muted); font-size: 0.86rem; margin-bottom: 12px;">
+              Music videos, live event coverage, editorial photography, and brand storytelling directed by ShotByRafeeq.
+            </p>
+            <ul class="spec-list">
+              <li>Music Video Production & Grading</li>
+              <li>Live Event & Culture Coverage</li>
+              <li>Social Content & Brand Campaigns</li>
+            </ul>
           </div>
         </div>
-      </div>
 
-      <!-- PANE 2: CREATIVE PACKAGES -->
-      <div id="service-packages" class="service-pane">
-        <div class="grid-3">
-          <div class="card">
-            <h3 style="color: var(--purple-light); margin-bottom: 10px;">Artist Packages</h3>
-            <table class="price-table">
-              <tr><th>Package</th><th>Price</th></tr>
-              <tr><td>Starter Artist</td><td><span class="price">R1,500</span></td></tr>
-              <tr><td>Rising Artist</td><td><span class="price">R3,500</span></td></tr>
-              <tr><td>Professional Artist</td><td><span class="price">R6,000</span></td></tr>
-            </table>
-          </div>
-
-          <div class="card">
-            <h3 style="color: var(--purple-light); margin-bottom: 10px;">Music Video Packages</h3>
-            <table class="price-table">
-              <tr><th>Tier</th><th>Price</th></tr>
-              <tr><td>Bronze</td><td><span class="price">R5,000</span></td></tr>
-              <tr><td>Silver</td><td><span class="price">R8,000</span></td></tr>
-              <tr><td>Gold</td><td><span class="price">R12,000</span></td></tr>
-            </table>
-          </div>
-
-          <div class="card">
-            <h3 style="color: var(--purple-light); margin-bottom: 10px;">Podcast Packages</h3>
-            <table class="price-table">
-              <tr><th>Format</th><th>Price</th></tr>
-              <tr><td>Podcast Starter</td><td><span class="price">R1,500 / ep</span></td></tr>
-              <tr><td>Podcast Pro</td><td><span class="price">R3,000 / ep</span></td></tr>
-            </table>
-          </div>
+        <div class="card" style="margin-top: 8px;">
+          <h3 style="color: var(--purple-light); margin-bottom: 10px;">Artist & Brand Development</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 16px;">
+            From single rollouts and podcast production to full visual identity and web design, Initialed Entertainment partners with artists and brands to build cohesive creative worlds.
+          </p>
+          <button onclick="navigateWithMatrix('contact')" class="btn-primary">Start a Creative Conversation</button>
         </div>
-      </div>
+      </section>
 
-      <!-- PANE 3: BUSINESS & SPECIALS -->
-      <div id="service-specials" class="service-pane">
-        <div class="grid-3">
-          <div class="card">
-            <h3 style="color: var(--purple-light); margin-bottom: 10px;">Business Specials</h3>
-            <table class="price-table">
-              <tr><th>Offering</th><th>Price</th></tr>
-              <tr><td>Restaurant Content Day</td><td><span class="price">R3,500</span></td></tr>
-              <tr><td>Real Estate Listing</td><td><span class="price">R2,500</span></td></tr>
-              <tr><td>Small Business Startup</td><td><span class="price">R5,000</span></td></tr>
-            </table>
-          </div>
+      <!-- VIEW 5: CONTACT -->
+      <section id="view-contact" class="view-section">
+        <h2 class="section-title">> GET IN TOUCH</h2>
+        <p class="section-subtitle">Direct communication channels for collaborations, creative inquiries, and press.</p>
 
-          <div class="card">
-            <h3 style="color: var(--purple-light); margin-bottom: 10px;">Monthly Specials</h3>
-            <table class="price-table">
-              <tr><th>Bundle</th><th>Price</th></tr>
-              <tr><td>Social Media Launch</td><td><span class="price">R3,500 / mo</span></td></tr>
-              <tr><td>Musician Marketing</td><td><span class="price">R4,500 / mo</span></td></tr>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- PANE 4: CONTRACTS & TERMS -->
-      <div id="service-terms" class="service-pane">
-        <div class="card" style="margin-bottom: 16px;">
-          <h3 style="color: var(--purple-light); margin-bottom: 10px;"><i class="fa-solid fa-gift"></i> Every Third Month Loyalty Special</h3>
-          <p style="color: var(--text-muted); font-size: 0.9rem;">
-            Clients on active monthly contracts receive ONE FREE bonus item every third consecutive month: choose from 1 promotional reel, 1 hour studio time, 10 edited photographs, website update session, or social media strategy consultation.
+        <div class="card" style="margin-bottom: 20px;">
+          <h3 style="margin-bottom: 12px;">Direct Inquiries</h3>
+          <a href="mailto:initialed.endee@gmail.com" class="btn-primary" style="margin-bottom: 16px;">
+            <i class="fa-solid fa-envelope"></i> initialed.endee@gmail.com
+          </a>
+          <p style="color: var(--text-main); font-size: 0.95rem;">
+            <strong>Call / WhatsApp:</strong>
+            <a href="tel:+27617084021" style="color: var(--purple-light); text-decoration: none;"> +27 61 708 4021</a>
           </p>
         </div>
 
-        <div class="grid-3" style="margin-bottom: 16px;">
-          <div class="card">
-            <h3 style="color: var(--purple-light); margin-bottom: 8px;">Month-to-Month</h3>
-            <p style="color: var(--text-muted); font-size: 0.85rem;">Standard agreement. Requires 30 days written notice for cancellation.</p>
-          </div>
-          <div class="card">
-            <h3 style="color: var(--purple-light); margin-bottom: 8px;">6 Month Contract</h3>
-            <p style="color: var(--text-muted); font-size: 0.85rem;">Includes a <strong style="color: var(--purple-light);">5% discount</strong> and locked pricing throughout the term.</p>
-          </div>
-          <div class="card">
-            <h3 style="color: var(--purple-light); margin-bottom: 8px;">12 Month Contract</h3>
-            <p style="color: var(--text-muted); font-size: 0.85rem;">Includes a <strong style="color: var(--purple-light);">10% discount</strong>, priority booking, and quarterly strategy sessions.</p>
-          </div>
-        </div>
-
         <div class="card">
-          <h3 style="color: var(--purple-light); margin-bottom: 10px;">Terms and Conditions</h3>
-          <ul style="color: var(--text-muted); font-size: 0.85rem; padding-left: 20px; line-height: 1.6;">
-            <li>50% deposit required for one-time projects before work commences.</li>
-            <li>Outstanding balances are due before final delivery of files.</li>
-            <li>Contract clients are billed monthly via EFT, recurring card payment or approved debit order.</li>
-            <li>Travel outside Cape Town CBD may incur additional travel fees.</li>
-            <li>Two revision rounds included unless otherwise stated.</li>
-            <li>Raw footage, project files and source materials remain property of Initialed Entertainment unless agreed in writing.</li>
-            <li>Late payments may result in suspension of services.</li>
-            <li>Bookings are confirmed only after receipt of payment and signed agreement.</li>
-          </ul>
+          <h3 style="margin-bottom: 12px;">Social & Direct Links</h3>
+          <div style="display:flex; flex-direction: column; gap: 10px;">
+            <a href="https://wa.me/27617084021" target="_blank" rel="noopener noreferrer" class="btn-secondary"><i class="fa-brands fa-whatsapp" style="color: #25d366;"></i> WhatsApp</a>
+            <a href="https://www.youtube.com/@initialed_endee" target="_blank" rel="noopener noreferrer" class="btn-secondary"><i class="fa-brands fa-youtube" style="color: #ff0000;"></i> YouTube</a>
+            <a href="https://m.facebook.com/p/Initialed-Endee-100068707518303/" target="_blank" rel="noopener noreferrer" class="btn-secondary"><i class="fa-brands fa-facebook" style="color: #1877f2;"></i> Facebook</a>
+          </div>
         </div>
-      </div>
-    </section>
-
-    <!-- VIEW 5: CONTACT -->
-    <section id="view-contact" class="view-section">
-      <h2 class="section-title">> GET IN TOUCH</h2>
-      <p class="section-subtitle">Direct communication channels for collaborations and bookings.</p>
-
-      <div class="card" style="margin-bottom: 20px;">
-        <h3 style="margin-bottom: 12px;">Direct Inquiries</h3>
-        <a href="mailto:initialed.endee@gmail.com" class="btn-primary" style="margin-bottom: 16px;">
-          <i class="fa-solid fa-envelope"></i> initialed.endee@gmail.com
-        </a>
-        <p style="color: var(--text-main); font-size: 0.95rem;">
-          <strong>Call / WhatsApp:</strong>
-          <a href="tel:+27617084021" style="color: var(--purple-light); text-decoration: none;"> +27 61 708 4021</a>
-        </p>
-      </div>
-
-      <div class="card">
-        <h3 style="margin-bottom: 12px;">Social & Direct Links</h3>
-        <div style="display:flex; flex-direction: column; gap: 10px;">
-          <a href="https://wa.me/27617084021" target="_blank" class="btn-secondary"><i class="fa-brands fa-whatsapp" style="color: #25d366;"></i> WhatsApp</a>
-          <a href="https://www.youtube.com/@initialed_endee" target="_blank" class="btn-secondary"><i class="fa-brands fa-youtube" style="color: #ff0000;"></i> YouTube</a>
-          <a href="https://m.facebook.com/p/Initialed-Endee-100068707518303/" target="_blank" class="btn-secondary"><i class="fa-brands fa-facebook" style="color: #1877f2;"></i> Facebook</a>
-        </div>
-      </div>
-    </section>
+      </section>
+    </main>
 
     <footer>
       <p>© 2026 Initialed Entertainment. All rights reserved.</p>
@@ -870,28 +1420,129 @@
 
     <!-- JAVASCRIPT LOGIC -->
     <script>
-      // Matrix Typewriter Effect ("Welcome to The Clique")
+      // 1. Terminal Typewriter Effect ("Welcome to The Clique_")
       const message = "Welcome to The Clique_";
       const typewriterElem = document.getElementById("typewriter");
       const enterBtn = document.getElementById("enterBtn");
-      let i = 0;
+      let charIndex = 0;
 
       function typeWriter() {
-        if (i < message.length) {
-          typewriterElem.innerHTML = message.substring(0, i + 1) + '<span class="cursor"></span>';
-          i++;
-          setTimeout(typeWriter, 45);
+        if (charIndex < message.length) {
+          typewriterElem.innerHTML = message.substring(0, charIndex + 1) + '<span class="cursor"></span>';
+          charIndex++;
+          setTimeout(typeWriter, 42);
         } else {
           typewriterElem.innerHTML = message + '<span class="cursor"></span>';
           enterBtn.style.display = "block";
         }
       }
 
-      window.onload = typeWriter;
+      // 2. Continuous Ambient Matrix Rain Background (60fps, visibility-aware)
+      const ambientCanvas = document.getElementById("matrix-ambient");
+      const ambientCtx = ambientCanvas.getContext("2d");
+      const matrixChars = "INITIALEDENDEE01MIE$#%&@*";
+      const fontSize = 15;
+      let ambientColumns = 0;
+      let ambientDrops = [];
+      let lastAmbientFrame = 0;
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      function resizeAmbientCanvas() {
+        ambientCanvas.width = window.innerWidth;
+        ambientCanvas.height = window.innerHeight;
+        ambientColumns = Math.floor(ambientCanvas.width / fontSize);
+        ambientDrops = Array.from({ length: ambientColumns }, () =>
+          Math.floor(Math.random() * (ambientCanvas.height / fontSize))
+        );
+      }
+
+      function renderAmbientMatrix(timestamp) {
+        if (!prefersReducedMotion && !document.hidden) {
+          if (timestamp - lastAmbientFrame > 45) {
+            ambientCtx.fillStyle = "rgba(0, 0, 0, 0.08)";
+            ambientCtx.fillRect(0, 0, ambientCanvas.width, ambientCanvas.height);
+            ambientCtx.font = fontSize + "px Courier New";
+
+            for (let col = 0; col < ambientDrops.length; col++) {
+              const char = matrixChars[Math.floor(Math.random() * matrixChars.length)];
+              ambientCtx.fillStyle = col % 3 === 0 ? "#22c55e" : "#a855f7";
+              ambientCtx.fillText(char, col * fontSize, ambientDrops[col] * fontSize);
+
+              if (ambientDrops[col] * fontSize > ambientCanvas.height && Math.random() > 0.975) {
+                ambientDrops[col] = 0;
+              }
+              ambientDrops[col]++;
+            }
+            lastAmbientFrame = timestamp;
+          }
+        }
+        requestAnimationFrame(renderAmbientMatrix);
+      }
+
+      // 3. Burst Matrix Transition Overlay (1.4s Purple & Green Cascade)
+      const transCanvas = document.getElementById("matrix-transition");
+      const transCtx = transCanvas.getContext("2d");
+      let burstAnimId = null;
+
+      function triggerMatrixTransition(callback) {
+        if (prefersReducedMotion) {
+          if (callback) callback();
+          return;
+        }
+
+        if (burstAnimId) cancelAnimationFrame(burstAnimId);
+
+        transCanvas.width = window.innerWidth;
+        transCanvas.height = window.innerHeight;
+        transCanvas.classList.add("active");
+
+        const columns = Math.floor(transCanvas.width / 16);
+        const drops = Array(columns).fill(1);
+        const startTime = performance.now();
+        const duration = 1400;
+
+        if (callback) callback();
+
+        function drawBurst(now) {
+          transCtx.fillStyle = "rgba(0, 0, 0, 0.16)";
+          transCtx.fillRect(0, 0, transCanvas.width, transCanvas.height);
+          transCtx.font = "16px Courier New";
+
+          for (let j = 0; j < drops.length; j++) {
+            const text = matrixChars[Math.floor(Math.random() * matrixChars.length)];
+            transCtx.fillStyle = j % 2 === 0 ? "#a855f7" : "#22c55e";
+            transCtx.fillText(text, j * 16, drops[j] * 16);
+
+            if (drops[j] * 16 > transCanvas.height && Math.random() > 0.95) {
+              drops[j] = 0;
+            }
+            drops[j]++;
+          }
+
+          if (now - startTime < duration) {
+            burstAnimId = requestAnimationFrame(drawBurst);
+          } else {
+            transCanvas.classList.remove("active");
+            burstAnimId = null;
+          }
+        }
+
+        burstAnimId = requestAnimationFrame(drawBurst);
+      }
+
+      // Initialize on DOM ready
+      window.addEventListener("DOMContentLoaded", () => {
+        typeWriter();
+        resizeAmbientCanvas();
+        requestAnimationFrame(renderAmbientMatrix);
+      });
+
+      window.addEventListener("resize", resizeAmbientCanvas);
 
       // Enter Button Handler
       enterBtn.addEventListener("click", () => {
         document.getElementById("intro-overlay").classList.add("hidden");
+        triggerMatrixTransition();
       });
 
       // Mobile Menu Drawer Handler
@@ -912,15 +1563,19 @@
 
       // Single-Page View State Switcher
       function switchView(viewId) {
-        document.querySelectorAll('.view-section').forEach(sec => {
-          sec.classList.remove('active');
+        document.querySelectorAll(".view-section").forEach((sec) => {
+          sec.classList.remove("active");
         });
         const targetView = document.getElementById(`view-${viewId}`);
         if (targetView) {
-          targetView.classList.add('active');
+          targetView.classList.add("active");
         }
 
-        // Close mobile drawer if open
+        document.querySelectorAll(".nav-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.view === viewId);
+        });
+
+        document.body.className = "";
         navLinks.classList.remove("show");
         const icon = mobileMenuBtn.querySelector("i");
         if (icon) {
@@ -928,23 +1583,49 @@
           icon.classList.add("fa-bars");
         }
 
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
-      // Merch Tab Switcher
-      function switchMerch(category, btn) {
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        document.querySelectorAll('.merch-pane').forEach(p => p.classList.remove('active'));
-        document.getElementById(`pane-${category}`).classList.add('active');
+      function navigateWithMatrix(viewId) {
+        triggerMatrixTransition(() => switchView(viewId));
       }
 
-      // Services Sub-Tab Switcher
-      function switchServiceTab(category, btn) {
-        document.querySelectorAll('.service-tab-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        document.querySelectorAll('.service-pane').forEach(p => p.classList.remove('active'));
-        document.getElementById(`service-${category}`).classList.add('active');
+      // Open Specific Department Universe from Home Page
+      function openTeamDept(dept) {
+        triggerMatrixTransition(() => {
+          switchView("team");
+          switchTeamDept(dept, false);
+        });
+      }
+
+      // Switch Department inside The Team View
+      function switchTeamDept(dept, runMatrix = true) {
+        const executeSwitch = () => {
+          document.querySelectorAll(".team-dept-btn").forEach((btn) => btn.classList.remove("active"));
+          const activeBtn = document.getElementById(`btn-dept-${dept}`);
+          if (activeBtn) activeBtn.classList.add("active");
+
+          document.querySelectorAll(".team-pane").forEach((pane) => pane.classList.remove("active"));
+          const activePane = document.getElementById(`team-${dept}`);
+          if (activePane) activePane.classList.add("active");
+
+          document.body.className = `theme-${dept}`;
+        };
+
+        if (runMatrix) {
+          triggerMatrixTransition(executeSwitch);
+        } else {
+          executeSwitch();
+        }
+      }
+
+      // Lookbook Tab Switcher
+      function switchShowcase(category, btn) {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.querySelectorAll(".showcase-pane").forEach((p) => p.classList.remove("active"));
+        const targetPane = document.getElementById(`pane-${category}`);
+        if (targetPane) targetPane.classList.add("active");
       }
     </script>
   </body>
