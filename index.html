@@ -203,7 +203,11 @@
       }
 
       /* Foreground Content Layer */
-      header, main, footer {
+      header{
+        z-index: 100;  
+      }
+      
+      main, footer {
         position: relative;
         z-index: 2;
       }
@@ -220,7 +224,7 @@
         backdrop-filter: blur(12px);
         position: sticky;
         top: 0;
-        z-index: 999;
+        z-index: 1000;
         border-bottom: 1px solid var(--border-color);
       }
 
@@ -755,7 +759,7 @@
           border-bottom: 1px solid var(--purple-primary);
           box-shadow: 0 12px 28px rgba(0, 0, 0, 0.85);
           gap: 8px;
-          z-index: 998;
+          z-index: 1001;
         }
         .nav-links.show { display: flex; }
         .nav-links li { width: 100%; }
